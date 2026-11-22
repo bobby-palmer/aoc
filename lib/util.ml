@@ -20,3 +20,12 @@ let min_max a b ~compare =
   | true -> a, b
   | false -> b, a
 ;;
+
+let group_by_empty_lines =
+  let rec aux acc = function
+    | "" :: xs -> List.rev acc :: aux [] xs
+    | x :: xs -> aux (x :: acc) xs
+    | [] -> List.rev acc :: []
+  in
+  aux []
+;;
